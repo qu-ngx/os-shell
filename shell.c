@@ -20,6 +20,10 @@ int main(void) {
     fputs("$ ", stdout);
     fflush(stdout);
 
+    ssize_t n =
+        getline(&line, &cap,
+                stdin); /* read from stdin to store in a string: line and cap */
+
   }
 
   free(line);
