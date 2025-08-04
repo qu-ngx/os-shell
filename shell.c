@@ -24,6 +24,15 @@ int main(void) {
         getline(&line, &cap,
                 stdin); /* read from stdin to store in a string: line and cap */
 
+    if (n < 0) {
+      if (feof(stdin)) { /* feof check end of file, stdin - FILE* obj */
+        putchar('\n');   /* if end of file obj, append "\n" to stdin stream */
+        break;
+      }
+      perror("getline");
+      continue;
+    }
+
   }
 
   free(line);
