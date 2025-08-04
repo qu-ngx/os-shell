@@ -10,6 +10,16 @@
 #define MAX_ARGS 256
 #define PATH_SEP ':'
 
+void trim_newline(char *s) {
+  if (!s)
+    return;
+  size_t n = strlen(s);
+  if (n && s[n - 1] == '\n') {
+    s[n - 1] = '\0';
+  } // remove the trailing end (\n) and mark it as NULL (\0) to terminate the
+    // command
+}
+
 // END HELPER
 
 int main(void) {
