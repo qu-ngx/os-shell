@@ -43,6 +43,9 @@ int main(void) {
       continue;
     }
 
+    trim_newline(
+        line); // TODO: Implement this, trim the /n (and make it /0 (NULL))
+
   }
 
   free(line);
