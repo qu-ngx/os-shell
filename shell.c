@@ -46,6 +46,9 @@ int main(void) {
     trim_newline(
         line); // TODO: Implement this, trim the /n (and make it /0 (NULL))
 
+    if (line[0] == '\0')
+      continue; /* case empty enter */
+
   }
 
   free(line);
