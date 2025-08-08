@@ -20,6 +20,25 @@ void trim_newline(char *s) {
     // command
 }
 
+int split_args(char *line, char *argv[],
+               int maxv) { // argument vector to store all arguments in line
+  int argc = 0;
+  char *saveptr = NULL;
+  char *tok = strtok_r(
+      line, " \t\r\n",
+      &saveptr); // use strok to tokenize the string and store it to saveptr
+
+  // traverse token like a linkedlist
+  while (tok != NULL && argc < maxv - 1) {
+    argv[argc] = tok;
+    tok = strtok_r(NULL, " \t\r\n", &saveptr);
+    argc++;
+  }
+
+  argv[argc] = NULL;
+  return argc;
+}
+
 // END HELPER
 
 int main(void) {
