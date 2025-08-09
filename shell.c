@@ -68,6 +68,10 @@ int main(void) {
     if (line[0] == '\0')
       continue; /* case empty enter */
 
+    char *argv[MAX_ARGS];
+    int argc =
+        split_args(line, argv, MAX_ARGS); // TODO: Implement this, return an int
+
   }
 
   free(line);
