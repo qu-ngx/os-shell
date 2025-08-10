@@ -72,6 +72,9 @@ int main(void) {
     int argc =
         split_args(line, argv, MAX_ARGS); // TODO: Implement this, return an int
 
+    if (argc == 0)
+      continue;
+
   }
 
   free(line);
