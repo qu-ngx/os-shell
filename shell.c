@@ -39,6 +39,26 @@ int split_args(char *line, char *argv[],
   return argc;
 }
 
+int is_number(const char *s) {
+  if (s == NULL || *s == '\0')
+    return 0;
+  if (*s == '+' || *s == '-')
+    s++;
+
+  if (*s == '\0')
+    return 0;
+
+  while (*s != '\0') {
+    unsigned char ch = (unsigned char)*s;
+    if (!isdigit(ch)) {
+      return 0;
+    }
+    s++;
+  }
+
+  return 1;
+}
+
 // END HELPER
 
 int main(void) {
