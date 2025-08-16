@@ -104,6 +104,13 @@ int main(void) {
     if (argc == 0)
       continue;
 
+    char *mode = argv[0];
+
+    // TODO: COMPARE MODE: Implement this every mode + invalid mode
+    if (strcmp(mode, "exit") == 0)
+      sh_exit(&argv[1]);
+    else
+      fprintf(stderr, "%s: command not supported\n", mode);
   }
 
   free(line);
