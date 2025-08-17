@@ -68,6 +68,17 @@ void sh_exit(char *args[]) {
   exit(code);
 }
 
+void sh_echo(char *args[]) {
+  int i = 0;
+  while (args[i]) {
+    if (i)
+      putchar(' ');
+    fputs(args[i], stdout);
+    i++;
+  }
+  putchar('\n');
+}
+
 // END HELPER
 
 int main(void) {
@@ -109,6 +120,8 @@ int main(void) {
     // TODO: COMPARE MODE: Implement this every mode + invalid mode
     if (strcmp(mode, "exit") == 0)
       sh_exit(&argv[1]);
+    else if (strcmp(mode, "echo") == 0)
+      sh_echo(&argv[1]);
     else
       fprintf(stderr, "%s: command not supported\n", mode);
   }
