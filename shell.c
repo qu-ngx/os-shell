@@ -87,6 +87,18 @@ void sh_pwd(void) {
     perror("pwd");
 }
 
+void sh_cd(char *args[]) {
+  const char *dir = args[0];
+  if (!dir) {
+    fprintf(stderr, "cd: please specifiy a directory");
+    return;
+  }
+
+
+  if (chdir(dir) != 0)
+    fprintf(stderr, "cd: %s: %s\n", dir, strerror(errno));
+}
+
 // END HELPER
 
 int main(void) {
@@ -132,6 +144,8 @@ int main(void) {
       sh_echo(&argv[1]);
     else if (strcmp(mode, "pwd") == 0)
       sh_pwd();
+    else if (strcmp(mode, "cd") == 0)
+      sh_cd(&argv[1]);
     else
       fprintf(stderr, "%s: command not supported\n", mode);
   }
