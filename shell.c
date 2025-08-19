@@ -79,6 +79,14 @@ void sh_echo(char *args[]) {
   putchar('\n');
 }
 
+void sh_pwd(void) {
+  char buf[4096];
+  if (getcwd(buf, sizeof(buf)))
+    puts(buf);
+  else
+    perror("pwd");
+}
+
 // END HELPER
 
 int main(void) {
@@ -122,6 +130,8 @@ int main(void) {
       sh_exit(&argv[1]);
     else if (strcmp(mode, "echo") == 0)
       sh_echo(&argv[1]);
+    else if (strcmp(mode, "pwd") == 0)
+      sh_pwd();
     else
       fprintf(stderr, "%s: command not supported\n", mode);
   }
