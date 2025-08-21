@@ -94,6 +94,11 @@ void sh_cd(char *args[]) {
     return;
   }
 
+  if (strcmp(dir, "~") == 0) {
+    const char *home = getenv("HOME");
+    if (home)
+      dir = home;
+  }
 
   if (chdir(dir) != 0)
     fprintf(stderr, "cd: %s: %s\n", dir, strerror(errno));
