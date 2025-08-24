@@ -9,3 +9,6 @@ $(APP): shell.c
 
 run: $(APP)
 	./$(APP)
+
+clean:
+	rm -f $(APP)
