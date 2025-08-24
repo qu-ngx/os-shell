@@ -6,3 +6,6 @@ all: $(APP)
 
 $(APP): shell.c
 	$(CC) $(CFLAGS) $< -o $@
+
+run: $(APP)
+	./$(APP)
